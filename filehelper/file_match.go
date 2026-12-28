@@ -1,5 +1,5 @@
 //
-// SPDX-FileCopyrightText: Copyright 2024 Frank Schwab
+// SPDX-FileCopyrightText: Copyright 2024-2026 Frank Schwab
 //
 // SPDX-License-Identifier: Apache-2.0
 //
@@ -30,9 +30,10 @@
 package filehelper
 
 import (
-	"golang.org/x/text/cases"
 	"path/filepath"
 	"runtime"
+
+	"golang.org/x/text/cases"
 )
 
 var foldCaser = cases.Fold()
@@ -43,13 +44,6 @@ var foldCaser = cases.Fold()
 var matcherMatchFunc func(string, string) (bool, error)
 
 // ******** Public functions ********
-
-// Matches returns true if the pattern matches the given name.
-func Matches(pattern string, name string) (bool, error) {
-	ensureMatcherIsInitialized()
-
-	return matcherMatchFunc(pattern, name)
-}
 
 // MatchesAny returns true if any pattern matches the given name.
 func MatchesAny(patterns []string, name string) (bool, error) {

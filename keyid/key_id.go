@@ -1,5 +1,5 @@
 //
-// SPDX-FileCopyrightText: Copyright 2024 Frank Schwab
+// SPDX-FileCopyrightText: Copyright 2024-2026 Frank Schwab
 //
 // SPDX-License-Identifier: Apache-2.0
 //
@@ -32,6 +32,7 @@ package keyid
 import (
 	"crypto/subtle"
 	"filesigner/base32encoding"
+
 	"golang.org/x/crypto/sha3"
 )
 

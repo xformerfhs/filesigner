@@ -20,10 +20,11 @@
 //
 // Author: Frank Schwab
 //
-// Version: 1.0.0
+// Version: 1.1.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
+//    2026-12-28: V1.1.0: Simplified structure.
 //
 
 package texthelper
@@ -32,7 +33,7 @@ package texthelper
 func GetCountEnding(n int) string {
 	if n != 1 {
 		return `s`
-	} else {
-		return ``
 	}
+
+	return ``
 }

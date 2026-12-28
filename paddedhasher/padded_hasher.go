@@ -1,5 +1,5 @@
 //
-// SPDX-FileCopyrightText: Copyright 2024 Frank Schwab
+// SPDX-FileCopyrightText: Copyright 2024-2026 Frank Schwab
 //
 // SPDX-License-Identifier: Apache-2.0
 //
@@ -44,11 +44,6 @@ type PaddedHasher struct {
 }
 
 // ******** Type creation functions ********
-
-// NewPaddedHasherAsHash creates a new padded hasher as a hash.Hash.
-func NewPaddedHasherAsHash(hashFunc hash.Hash, padding []byte) hash.Hash {
-	return hash.Hash(NewPaddedHasher(hashFunc, padding))
-}
 
 // NewPaddedHasher creates a new padded hasher.
 func NewPaddedHasher(hashFunc hash.Hash, padding []byte) *PaddedHasher {

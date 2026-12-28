@@ -1,5 +1,5 @@
 //
-// SPDX-FileCopyrightText: Copyright 2024 Frank Schwab
+// SPDX-FileCopyrightText: Copyright 2024-2026 Frank Schwab
 //
 // SPDX-License-Identifier: Apache-2.0
 //
@@ -32,8 +32,9 @@ package cmdline
 
 import (
 	"errors"
-	"github.com/spf13/pflag"
 	"os"
+
+	"github.com/spf13/pflag"
 )
 
 // ******** Public types ********
