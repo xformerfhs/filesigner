@@ -118,7 +118,7 @@ Die einzelnen Teile haben die folgenden Bedeutungen:
 | Teil           | Bedeutung                                                                                                                                                                  |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `contextId`    | Ein beliebiger Text, der benutzt wird, um die Signatur von einem Thema abhängig zu machen.                                                                                 |
-| `algorithm`    | Die Spezifikation der Signaturmethode. Entweder [`mldsa65`](https://csrc.nist.gov/pubs/fips/204/final), [`ed25519`](https://en.wikipedia.org/wiki/EdDSA) oder `ecdsap521`. Wird der Typ nicht angegeben, wird `mldsa65` verwendet. |
+| `algorithm`    | Die Signaturmethode. Entweder `ecdsap521`, [`ed25519`](https://en.wikipedia.org/wiki/EdDSA) oder [`mldsa65`](https://csrc.nist.gov/pubs/fips/204/final). Wird der Typ nicht angegeben, wird `ecdsap521` verwendet. |
 | `exclude-dir`  | Spezifikation der Verzeichnisse, die nicht signiert werden sollen.                                                                                                         |
 | `exclude-file` | Spezifikation der Dateien, die nicht signiert werden sollen.                                                                                                               |
 | `follow`       | Symlinks soll gefolgt werden.                                                                                                                                              |
