@@ -20,10 +20,11 @@
 //
 // Author: Frank Schwab
 //
-// Version: 1.0.0
+// Version: 2.0.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
+//    2026-12-28: V2.0.0: Check file entries depending on the format.
 //
 
 package signaturefile
@@ -136,6 +137,30 @@ func checkSignatureForm(signatureData *signaturehandler.SignatureData) error {
 		return fmt.Errorf(`Invalid signature type: %d`, signatureData.SignatureType)
 	}
 
+	return checkFileEntries(signatureData)
+}
+
+// checkFileEntries checks if the signature data contain exactly the file entries field that belongs to its format.
+func checkFileEntries(signatureData *signaturehandler.SignatureData) error {
+	var requiredField, forbiddenField string
+	var hasRequired, hasForbidden bool
+
+	if signatureData.Format == signaturehandler.SignatureFormatV1 {
+		requiredField, hasRequired = `fileSignatures`, signatureData.FileSignatures != nil
+		forbiddenField, hasForbidden = `fileHashes`, signatureData.FileHashes != nil
+	} else {
+		requiredField, hasRequired = `fileHashes`, signatureData.FileHashes != nil
+		forbiddenField, hasForbidden = `fileSignatures`, signatureData.FileSignatures != nil
+	}
+
+	if !hasRequired {
+		return makeMissingFieldError(requiredField)
+	}
+
+	if hasForbidden {
+		return fmt.Errorf(`Field '%s' is not allowed in signatures file with format %d`, forbiddenField, signatureData.Format)
+	}
+
 	return nil
 }
 
@@ -146,9 +171,6 @@ func checkMissingInformation(signatureData *signaturehandler.SignatureData) erro
 	}
 	if len(signatureData.ContextId) == 0 {
 		return makeMissingFieldError(`contextId`)
-	}
-	if signatureData.FileSignatures == nil {
-		return makeMissingFieldError(`fileSignatures`)
 	}
 	if signatureData.Format == signaturehandler.SignatureFormatInvalid {
 		return makeMissingFieldError(`format`)

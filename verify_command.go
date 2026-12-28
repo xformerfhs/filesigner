@@ -20,7 +20,7 @@
 //
 // Author: Frank Schwab
 //
-// Version: 1.5.0
+// Version: 1.6.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
@@ -30,6 +30,7 @@
 //    2025-03-01: V1.3.0: Add message base.
 //    2025-03-01: V1.4.0: Correct handling of os.Stat errors.
 //    2026-12-28: V1.5.0: Add ML-DSA.
+//    2026-12-28: V1.6.0: Verify format 1 (file signatures) and format 2 (file hashes).
 //
 
 package main
@@ -133,7 +134,7 @@ func doVerification(signaturesFileName string, parameterVerificationId string) i
 func verifyFiles(contextBytes []byte,
 	signatureData *signaturehandler.SignatureData,
 	hashVerifier hashsignature.HashVerifier) (int, int, int) {
-	filePaths, rc := getExistingFiles(maphelper.Keys(signatureData.FileSignatures))
+	filePaths, rc := getExistingFiles(maphelper.Keys(signatureData.FileEntries()))
 
 	if len(filePaths) == 0 {
 		logger.PrintWarning(verifyCmdMsgBase+11, `No files from signatures file present`)
@@ -145,7 +146,13 @@ func verifyFiles(contextBytes []byte,
 		return 0, 0, rcProcessError
 	}
 
-	successList, errorList := filesignature.VerifyFileHashes(hashVerifier, signatureData.FileSignatures, hashList)
+	var successList []string
+	var errorList []error
+	if signatureData.Format == signaturehandler.SignatureFormatV1 {
+		successList, errorList = filesignature.VerifyFileSignatures(hashVerifier, signatureData.FileSignatures, hashList)
+	} else {
+		successList, errorList = filesignature.VerifyFileHashes(signatureData.FileHashes, hashList)
+	}
 
 	successCount := len(successList)
 	if successCount > 0 {

@@ -13,7 +13,8 @@ In der Datei sind die folgenden Felder vorhanden:
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
 | `contextId`      | Die Kontext-Id der Signatur.                                                                                                              |
 | `dataSignature`  | Die Signatur über die einzelnen Teile dieser Datei.                                                                                       |
-| `fileSignatures` | Die Liste der Signaturen der einzelnen Dateien als Schlüssel-Wert-Paare, wobei der Schlüssel der Dateipfad ist und der Wert die Signatur. |
+| `fileHashes`     | Nur in Format `2`: Die Liste der Hash-Werte der einzelnen Dateien als Schlüssel-Wert-Paare, wobei der Schlüssel der Dateipfad ist und der Wert der Hash-Wert. |
+| `fileSignatures` | Nur in Format `1`: Die Liste der Signaturen der einzelnen Dateien als Schlüssel-Wert-Paare, wobei der Schlüssel der Dateipfad ist und der Wert die Signatur. |
 | `format`         | Die Kennung für das Format dieser Datei.                                                                                                  |
 | `hostname`       | Der Name der Maschine, auf der die Signatur durchgeführt wurde.                                                                           | 
 | `publicKey`      | Der öffentliche Schlüssel.                                                                                                                |
@@ -23,8 +24,15 @@ In der Datei sind die folgenden Felder vorhanden:
 ### Formatkennung
 
 Die Formatkennung gibt an, welches Format die Datei benutzt.
-Zur Zeit ist nur ein Wert definiert: `1`.
-Dieser Wert bedeutet, dass die Datei den Aufbau hat, der hier beschrieben ist.
+Die folgenden Werte sind definiert:
+
+| Format | Bedeutung                                                                                                                                                                                                                                                         |
+|:------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|  `1`   | Jede Datei hat ihre eigene Signatur im Feld `fileSignatures`. Dieses Format wird von den Versionen bis 0.95.0 erzeugt und kann weiterhin verifiziert werden.                                                                                                          |
+|  `2`   | Für jede Datei ist ihr SHA-3-512-Hash-Wert mit einer Länge von 64 Bytes im Feld `fileHashes` enthalten. Nur die Datensignatur `dataSignature` ist eine Signatur. Sie umfasst alle Dateinamen und Hash-Werte. Dieses Format wird ab der Version 0.96.0 erzeugt. |
+
+Format `2` macht die Signaturendatei deutlich kleiner, besonders beim Verfahren ML-DSA, da die Datei nur eine Signatur enthält, statt einer pro Datei.
+Die Sicherheit ist dieselbe, da die Hash-Werte der Dateien durch die Datensignatur geschützt sind.
 
 ### Signaturtyp
 
@@ -73,7 +81,7 @@ Hier ein paar Beispiele für den Wert der Zeitzonenangabe:
 
 ### Kodierung von Binärwerten
 
-Der öffentliche Schlüssel, die Dateisignaturen und die Signatur der Signaturendatei sind Binärwerte, die ähnlich dem [wort-sicheren Base32-Verfahren](https://en.wikipedia.org/wiki/Base32#Word-safe_alphabet) kodiert sind.
+Der öffentliche Schlüssel, die Dateisignaturen, die Hash-Werte der Dateien und die Signatur der Signaturendatei sind Binärwerte, die ähnlich dem [wort-sicheren Base32-Verfahren](https://en.wikipedia.org/wiki/Base32#Word-safe_alphabet) kodiert sind.
 
 In dieser Base32-Kodierung steht ein Zeichen für 5 Bit aus dem Binärwert.
 Das benutzte Alphabet lautet: `3479BCDFGHJLMRQSTVZbcdfghjmrstvz`.
@@ -86,7 +94,7 @@ Ebenso enthält es keine Sonderzeichen, so dass man jeden so kodierten Wert in e
 
 ### Dateipfade
 
-Die Dateipfade im Feld `fileSignatures` sind relative Dateipfade.
+Die Dateipfade in den Feldern `fileHashes` und `fileSignatures` sind relative Dateipfade.
 Sie beziehen sich also immer auf das aktuelle Verzeichnis.
 Als Pfadtrenner wird immer der Schrägstrich (`/`) verwendet, unabhängig vom verwendeten Betriebssystem.
 Die Dateipfade sind in UTF-8 kodiert.
@@ -96,13 +104,22 @@ Die Dateipfade sind in UTF-8 kodiert.
 Die JSON-Datei muss beim Einlesen auf formelle Fehler geprüft werden.
 Dabei gelten folgende Regeln:
 
-- Es **müssen** alle Felder vorhanden sein.
-- Es **dürfen keine** zusätzlichen Felder vorhanden sein.
+- Es **müssen** alle Felder des Formats vorhanden sein, also `fileSignatures` bei Format `1` und `fileHashes` bei Format `2`.
+- Es **dürfen keine** zusätzlichen Felder vorhanden sein. Insbesondere darf `fileHashes` nicht in Format `1` und `fileSignatures` nicht in Format `2` vorkommen.
 
 Sollte mindestens ein Feld fehlen oder mindestens ein zusätzliches Feld vorhanden sein, wird die Verarbeitung abgebrochen.
 
 Nach dem Einlesen wird zuerst die Signatur `dataSignature` der Gesamtdatei geprüft.
 Sollte die Gesamtsignatur nicht zu den restlichen Daten der Datei passen, wird die Verarbeitung abgebrochen.
+
+Danach werden die Dateien geprüft:
+
+- Format `1`: Die Signatur jeder Datei wird mit ihrem Hash-Wert verifiziert.
+- Format `2`: Der Hash-Wert jeder Datei wird mit dem gespeicherten Hash-Wert verglichen.
+
+Der Empfänger muss nicht alle Dateien haben.
+Dateien, die in der Signaturendatei aufgeführt sind, aber nicht existieren, führen nur zu einer Warnung.
+Alle vorhandenen Dateien werden verifiziert.
 
 ## Beispiel
 
@@ -115,12 +132,12 @@ Die Signaturendatei würde dann in etwa folgendermaßen aussehen:
 
 ```
 {
-   "format": 1,
+   "format": 2,
    "publicKey": "HxVJVrrjQcgfvhPxJ45chrQrRCFWmgJ5JH8JGMv6xxj23xjH8P52",
    "timestamp": "2024-02-25 13:37:22 +05:30",
    "hostname": "BuildHost",
    "signatureType": 1,
-   "fileSignatures": {
+   "fileHashes": {
       "common.go": "mpmQrxWxqgwPmw54gm6hPMMv8pW4MFRjmJrfqH99H4q39vQgxVJ3vcj2qpcWPqVr337VRPJJ4X3CP8WR39VwgJQjJfW23RPWmhPQW2R",
       "filesigner": "WWQmj6822QrqcwP2j75pw2xf3Hvjpv97H2cXQqVx97WmGP77c25H28PQcjCCQv9MP8xp2cq46R9prQpqGVrGRCVV7gQJw6Q3r3cpp3R",
       "filesigner.exe": "3W9rJ3WGx6mVFFXjXQmMvJ4jw9XhQ7j3VGmhcRj2pF42JgGvP2frhQXg6V5QQvwPqxmcx7Wg86C7v3v4H9qWqPwCMcvpgxxJv3M7442",

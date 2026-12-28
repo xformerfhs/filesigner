@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 and [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
+## [0.96.0] - 2026-12-28
+
+### Changed
+- New signatures file format `2`: The signatures file contains the SHA-3-512 hash value of each file
+  in the new field "fileHashes" instead of a signature per file. Only the data signature is a signature.
+  This makes signatures files much smaller, especially with ML-DSA.
+- Signing always creates format `2`.
+- Signatures files with format `1` can still be verified.
+
 ## [0.95.0] - 2026-12-28
 
 ### Added

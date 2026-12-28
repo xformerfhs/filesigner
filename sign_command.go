@@ -20,7 +20,7 @@
 //
 // Author: Frank Schwab
 //
-// Version: 2.1.0
+// Version: 2.2.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
@@ -29,6 +29,7 @@
 //    2025-03-01: V1.3.0: Add message base.
 //    2025-05-25: V2.0.0: Add "beQuiet" parameter.
 //    2026-12-28: V2.1.0: Add ML-DSA.
+//    2026-12-28: V2.2.0: Write format 2 with file hashes instead of file signatures.
 //
 
 package main
@@ -67,7 +68,7 @@ func doSigning(
 	var err error
 
 	signatureData := &signaturehandler.SignatureData{
-		Format:        signaturehandler.SignatureFormatV1,
+		Format:        signaturehandler.SignatureFormatV2,
 		Timestamp:     time.Now().Format(timeStampFormat),
 		SignatureType: signatureType,
 		ContextId:     contextId,
@@ -115,11 +116,7 @@ func doSigning(
 	signatureData.PublicKey = base32encoding.EncodeToString(publicKeyBytes)
 
 	var successList []string
-	signatureData.FileSignatures, successList, err = filesignature.SignFileHashes(hashSigner, resultList)
-	if err != nil {
-		logger.PrintErrorf(signCmdMsgBase+3, `Could not sign file hashes: %v`, err)
-		return rcProcessError
-	}
+	signatureData.FileHashes, successList = filesignature.EncodeFileHashes(resultList)
 
 	err = signatureData.Sign(hashSigner, contextKey)
 	if err != nil {

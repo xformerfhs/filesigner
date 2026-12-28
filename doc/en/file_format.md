@@ -13,7 +13,8 @@ The following fields are present in the file:
 |------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | `contextId`      | The context id of the signature.                                                                                                  |
 | `dataSignature`  | The signature over the individual parts of this file.                                                                             |
-| `fileSignatures` | The list of signatures of the individual files as key-value pairs, where the key is the file path and the value is the signature. |
+| `fileHashes`     | Only in format `2`: The list of hash values of the individual files as key-value pairs, where the key is the file path and the value is the hash value. |
+| `fileSignatures` | Only in format `1`: The list of signatures of the individual files as key-value pairs, where the key is the file path and the value is the signature. |
 | `format`         | The identifier for the format of this file.                                                                                       |
 | `hostname`       | The name of the machine where the signatures were created.                                                                        | 
 | `publicKey`      | The public key.                                                                                                                   |
@@ -23,8 +24,15 @@ The following fields are present in the file:
 ### Format identifier
 
 The format identifier specifies the format of the file.
-Currently only one value is defined: `1`.
-This value means that the file has the structure described here.
+The following values are defined:
+
+| Format | Meaning                                                                                                                                                                                                                                  |
+|:------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|  `1`   | Each file has its own signature in the field `fileSignatures`. This format is created by versions up to 0.95.0 and can still be verified.                                                                                                   |
+|  `2`   | Each file has its SHA-3-512 hash value with a length of 64 bytes in the field `fileHashes`. Only the data signature `dataSignature` is a signature. It covers all file names and hash values. This format is created from version 0.96.0 on. |
+
+Format `2` makes the signatures file much smaller, especially with the ML-DSA method, as there is only one signature in the file instead of one per file.
+The security is the same, as the file hashes are protected by the data signature.
 
 ### Signature type
 
@@ -73,7 +81,7 @@ Here are a few examples of the value of the time zone specification:
 
 ### Encoding of binary data
 
-The public key, the file signatures and the signature of the signature file are binary values that are encoded similar to the [word-safe Base32 method](https://en.wikipedia.org/wiki/Base32#Word-safe_alphabet).
+The public key, the file signatures, the file hashes and the signature of the signature file are binary values that are encoded similar to the [word-safe Base32 method](https://en.wikipedia.org/wiki/Base32#Word-safe_alphabet).
 
 In the used Base32 coding, a character represents 5 bits from the binary value.
 The alphabet used is: `3479BCDFGHJLMRQSTVZbcdfghjmrstvz`.
@@ -85,7 +93,7 @@ It also does not contain any special characters, so that any value coded in this
 
 ### File paths
 
-The file paths in the `fileSignatures` field are relative file paths.
+The file paths in the `fileHashes` and `fileSignatures` fields are relative file paths.
 They always refer to the current directory.
 The slash (`/`) is always used as the path separator, regardless of the operating system used.
 The file paths are encoded in UTF-8.
@@ -95,13 +103,22 @@ The file paths are encoded in UTF-8.
 The JSON file must be checked for formal errors when it is read in.
 The following rules apply:
 
-- All fields **must** be present.
-- There **must** be no additional fields.
+- All fields of the format **must** be present, i.e. `fileSignatures` in format `1` and `fileHashes` in format `2`.
+- There **must** be no additional fields. In particular, `fileHashes` must not be present in format `1` and `fileSignatures` must not be present in format `2`.
 
 If at least one field is missing or at least one additional field is present, processing is aborted.
 
 After reading the file, the signature `dataSignature` of the entire file is checked first.
 If the overall signature does not match the remaining data in the file, processing is aborted.
+
+Then the files are checked:
+
+- Format `1`: The signature of each file is verified with its hash value.
+- Format `2`: The hash value of each file is compared with the stored hash value.
+
+The receiver does not need to have all files.
+Files that are listed in the signatures file but do not exist only lead to a warning.
+All existing files are verified.
 
 ## Example
 
@@ -114,12 +131,12 @@ The signature file would then look something like this:
 
 ```
 {
-   "format": 1,
+   "format": 2,
    "publicKey": "HxVJVrrjQcgfvhPxJ45chrQrRCFWmgJ5JH8JGMv6xxj23xjH8P52",
    "timestamp": "2024-02-25 13:37:22 +05:30",
    "hostname": "BuildHost",
    "signatureType": 1,
-   "fileSignatures": {
+   "fileHashes": {
       "common.go": "mpmQrxWxqgwPmw54gm6hPMMv8pW4MFRjmJrfqH99H4q39vQgxVJ3vcj2qpcWPqVr337VRPJJ4X3CP8WR39VwgJQjJfW23RPWmhPQW2R",
       "filesigner": "WWQmj6822QrqcwP2j75pw2xf3Hvjpv97H2cXQqVx97WmGP77c25H28PQcjCCQv9MP8xp2cq46R9prQpqGVrGRCVV7gQJw6Q3r3cpp3R",
       "filesigner.exe": "3W9rJ3WGx6mVFFXjXQmMvJ4jw9XhQ7j3VGmhcRj2pF42JgGvP2frhQXg6V5QQvwPqxmcx7Wg86C7v3v4H9qWqPwCMcvpgxxJv3M7442",

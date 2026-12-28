@@ -20,7 +20,7 @@
 //
 // Author: Frank Schwab
 //
-// Version: 3.2.0
+// Version: 4.0.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
@@ -29,6 +29,7 @@
 //    2025-05-22: V3.0.0: Return signature of all data in Sign call.
 //    2026-08-20: V3.1.0: Use "crypto/sha3".
 //    2026-12-28: V3.2.0: Added ML-DSA.
+//    2026-12-28: V4.0.0: Added format 2 with file hashes instead of file signatures.
 //
 
 package signaturehandler
@@ -54,6 +55,10 @@ type signatureFormat byte
 type SignatureType byte
 
 // SignatureData contains all the data that comprise a filesigner signature.
+//
+// Format 1 contains a signature for each file in FileSignatures.
+// Format 2 contains the hash value of each file in FileHashes.
+// Exactly one of these two fields is present.
 type SignatureData struct {
 	Format         signatureFormat   `json:"format"`
 	ContextId      string            `json:"contextId"`
@@ -61,7 +66,8 @@ type SignatureData struct {
 	Timestamp      string            `json:"timestamp"`
 	Hostname       string            `json:"hostname"`
 	SignatureType  SignatureType     `json:"signatureType"`
-	FileSignatures map[string]string `json:"fileSignatures"`
+	FileSignatures map[string]string `json:"fileSignatures,omitempty"`
+	FileHashes     map[string]string `json:"fileHashes"`
 	DataSignature  string            `json:"dataSignature"`
 }
 
@@ -71,6 +77,7 @@ type SignatureData struct {
 const (
 	SignatureFormatInvalid signatureFormat = iota
 	SignatureFormatV1
+	SignatureFormatV2
 	SignatureFormatMax = iota - 1
 )
 
@@ -104,6 +111,16 @@ func (sd *SignatureData) Verify(hashVerifier hashsignature.HashVerifier, context
 	return hashVerifier.VerifyHash(hashValue, dataSignature), nil
 }
 
+// FileEntries returns the per-file entries of a SignatureData.
+// These are the file signatures for format 1 and the file hashes for all later formats.
+func (sd *SignatureData) FileEntries() map[string]string {
+	if sd.Format == SignatureFormatV1 {
+		return sd.FileSignatures
+	}
+
+	return sd.FileHashes
+}
+
 // ******** Private functions ********
 
 // hashValueOfSignatureData calculates the hash value of a SignatureData.
@@ -126,10 +143,11 @@ func hashValueOfSignatureData(signatureData *SignatureData, contextKey []byte) [
 	oneByteSlice[0] = byte(signatureData.SignatureType)
 	position = hashBytesWithPosition(hasher, position, oneByteSlice)
 
-	sortedFileNames := maphelper.SortedKeys(signatureData.FileSignatures)
+	fileEntries := signatureData.FileEntries()
+	sortedFileNames := maphelper.SortedKeys(fileEntries)
 	for _, fileName := range sortedFileNames {
 		position = hashStringWithPosition(hasher, position, fileName)
-		position = hashStringWithPosition(hasher, position, signatureData.FileSignatures[fileName])
+		position = hashStringWithPosition(hasher, position, fileEntries[fileName])
 	}
 
 	return hasher.Sum(nil)
