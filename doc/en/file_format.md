@@ -28,14 +28,16 @@ This value means that the file has the structure described here.
 
 ### Signature type
 
-The signature type can have two values:
+The signature type can have three values:
 
 | Signature type | Meaning                                                                                                                                                                                                                                             |
 |:--------------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |      `1`       | The signatures are created with the algorithm [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519).                                                                                                                                               |
 |      `2`       | The signatures are created using the ECDSAP521 algorithm, i.e. [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) with the curve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf). |
+|      `3`       | The signatures are created using the algorithm [ML-DSA-65](https://csrc.nist.gov/pubs/fips/204/final) as specified in FIPS 204. This is the default.                                                                                                |
 
-Both methods use elliptical curves.
+The methods `1` and `2` use elliptical curves.
+The method `3` is a lattice-based method that is considered secure against attacks by quantum computers.
 Further information can be found in the file [technical specification.md](technical_specification.md).
 
 ### Timestamp

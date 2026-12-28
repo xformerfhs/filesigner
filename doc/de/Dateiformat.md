@@ -28,14 +28,16 @@ Dieser Wert bedeutet, dass die Datei den Aufbau hat, der hier beschrieben ist.
 
 ### Signaturtyp
 
-Der Signaturtyp kann zwei Werte haben:
+Der Signaturtyp kann drei Werte haben:
 
 | Signaturtyp | Bedeutung                                                                                                                                                                                                                                            |
 |:-----------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |     `1`     | Die Signaturen sind mit dem Algorithmus [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) erstellt.                                                                                                                                             |
 |     `2`     | Die Signaturen sind mit dem Algorithmus ECDSAP521 erstellt, also [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) mit der Kurve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf). |
+|     `3`     | Die Signaturen sind mit dem Algorithmus [ML-DSA-65](https://csrc.nist.gov/pubs/fips/204/final) gemäß FIPS 204 erstellt. Dies ist der Standard.                                                                                                       |
 
-Beide Verfahren benutzen elliptische Kurven.
+Die Verfahren `1` und `2` benutzen elliptische Kurven.
+Das Verfahren `3` ist ein gitterbasiertes Verfahren, das als sicher gegen Angriffe durch Quantencomputer gilt.
 Weiteres ist in der Datei [Technische_Spezifikation.md](Technische_Spezifikation.md) zu finden.
 
 ### Zeitstempel

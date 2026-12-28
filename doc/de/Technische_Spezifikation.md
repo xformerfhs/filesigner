@@ -16,7 +16,7 @@ Folgende Schritte werden zur Erstellung einer digitalen Signatur benötigt:
 
 ### Signatur
 
-Für die Erstellung einer Signatur wird zuerst mit einem krytopraphisch sicheren Hash-Verfahren eine kryptographisch sichere [Prüfsumme](https://de.wikipedia.org/wiki/Pr%C3%BCfsumme) über die zu signierenden Daten ermittelt.
+Für die Erstellung einer Signatur wird zuerst mit einem krytographisch sicheren Hash-Verfahren eine kryptographisch sichere [Prüfsumme](https://de.wikipedia.org/wiki/Pr%C3%BCfsumme) über die zu signierenden Daten ermittelt.
 Dieser kryptographisch sichere Hash-Wert wird dann mit dem **privaten** - also geheimen - Schlüssel eines asymmetrischen Verschlüsselungsverfahren verschlüsselt.
 Dieser so verschlüsselte Hash_Wert ist die digitale Signatur.
 
@@ -55,22 +55,18 @@ Die Sicherheit dieses Verfahrens ruht auf zwei Säulen:
 Für die Berechnung des Hash-Wertes wird das Verfahren SHA-3-512 benutzt, also [SHA-3](https://de.wikipedia.org/wiki/SHA-3) mit einer Hash-Länge von 512 Bit (64 Byte).
 Dieses Verfahren wurde vom [NIST](https://www.nist.gov/) standardisiert und ist das zurzeit sicherste Hash-Verfahren mit einer sehr langen und damit noch auf lange Sicht sicheren Länge des Hash-Wertes.
 
-Als Signaturverfahren werden [Ed25519](https://de.wikipedia.org/wiki/Curve25519#Ed25519_und_weitere_Kurven) und [ECDSA](https://de.wikipedia.org/wiki/Elliptic_Curve_DSA) mit der Kurve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf) verwendet.
+Als Signaturverfahren werden [ML-DSA-65](https://csrc.nist.gov/pubs/fips/204/final), [Ed25519](https://de.wikipedia.org/wiki/Curve25519#Ed25519_und_weitere_Kurven) und [ECDSA](https://de.wikipedia.org/wiki/Elliptic_Curve_DSA) mit der Kurve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf) verwendet.
+ML-DSA-65 ist der Standard.
 
-Beide Verfahren benutzen elliptische Kurven als asymmetrisches Verschlüsselungsverfahren.
-Elliptische Kurven sind zur Zeit und auf absehbare Zeit sicher gegen Angriffe durch klassische Computer.
-Theoretisch sind sie durch Quantencomputer angreifbar.
-Sie sind aber auch bei Quantencomputern sicherer, als das RSA-Verfahren, da ein Angriff auf einem Quantencomputer für elliptische Kurven komplexer ist.
-Sollte eine konkrete Gefahr für elliptische Kurven bekannt werden, kann das System jederzeit so geändert werden, dass ein quantencomputersicheres Signatursystem wie [CRYSTALS-Dilithium](https://pq-crystals.org/dilithium/), [FALCON](https://falcon-sign.info/) oder [SPHINCS+](https://sphincs.org/) verwendet wird.
-Zurzeit sind aber kaum Bibliotheken für die Nutzung dieser Systeme verfügbar.
+ML-DSA (Module-Lattice-Based Digital Signature Algorithm) ist ein vom NIST in [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) standardisiertes Signaturverfahren.
+Es gilt als sicher gegen Angriffe durch klassische Computer und durch Quantencomputer.
+Es wird der Parametersatz ML-DSA-65 verwendet, der die Sicherheitskategorie 3 hat und einen guten Kompromiss zwischen Sicherheit und Größe bietet.
+Allerdings sind ML-DSA-65-Signaturen 40-Mal länger, als Ed25519-Signaturen und 20-Mal länger, als ECDSA-P521-Signaturen.
 
-Gleichzeitig sind elliptische Kurven wegen ihrer gegenüber RSA wesentlich kürzeren Schlüssellängen effizienter im Ressourcenverbrauch.
-Zusammengefasst sind zur Zeit keine effektiven Angriffe auf elliptische Kurven bekannt.
-
-Das Verfahren Ed25519 basiert auf der elliptischen Kurve [Curve25519](https://www.rfc-editor.org/rfc/rfc8032#page-9), die die sicherste bekannte elliptische Kurve ist und die effizient berechenbar ist.
-
-Das Verfahren ECDSA mit der Kurve P-521 benutzt dagegen die vom NIST standardisierte Kurve P-521 mit dem ebenfalls vom NIST erstellten Standard ECDSA.
-Das Verfahren ist deutlich ineffizienter, als Ed25519, dafür aber in vielen Programmiersprachen vorhanden.
+Ed25519 und ECDSA benutzen elliptische Kurven als asymmetrisches Verschlüsselungsverfahren.
+Elliptische Kurven sind mit einer Schlüssellänge von 256 sind nach dem derzeitigen Stand nicht so sicher, wie gedacht und sollten nicht mehr benutzt werden. Ed25519 sollte daher nicht mehr benutzt werden. ECDSA mit der Kurve P521 ist weiterhin als sicher anzusehen.
+Theoretisch sind Verfahren mit elliptischen Kurven durch Quantencomputer angreifbar.
+Zur Zeit gibt es keine entsprechend leistungsfähigen Quantencomputer und es ist nicht klar wann und ob es sie geben wird.
 
 ## Berechnungen
 
@@ -176,7 +172,7 @@ Die Werte werden in der folgenden Reihenfolge eingespeist:
 4. Die Byte-Werte des öffentlichen Schlüssels
 5. Der Text des Zeitstempels
 6. Der Text des Rechnernamens
-7. Der Signaturtyp als Binärwert, also `01` für `Ed25519` und `02` für ECDSAP521
+7. Der Signaturtyp als Binärwert, also `01` für `Ed25519`, `02` für ECDSAP521 und `03` für ML-DSA
 8. Die Dateinamen werden alphabetisch sortiert und dann jeweils folgendermaßen eingespeist:
     1. Der Name der Datei in UTF-8-Kodierung
     2. Die Byte-Werte der Signatur der Datei
@@ -274,6 +270,10 @@ Danach wird daraus der SHA-3-512-Hash-Wert erzeugt, der für die Signatur der Si
 Die Hash-Werte werden für die Erzeugung der Signatur benötigt.
 
 Beim Verfahren ECDSAP521 werden sie direkt so verwendet, wie sie von im Abschnitt [Hash-Werte der Dateien](#hash-werte-der-dateien) beschrieben wurden.
+
+Beim Verfahren ML-DSA werden sie ebenfalls direkt als zu signierende Nachricht verwendet.
+ML-DSA-65 wird in der "reinen" Variante (nicht in der Pre-Hash-Variante HashML-DSA) mit dem Kontext-String `filesigner` (UTF-8, `66 69 6c 65 73 69 67 6e 65 72`) und mit randomisierter ("hedged") Signierung benutzt.
+Der öffentliche Schlüssel wird in der Roh-Kodierung nach FIPS 204 mit einer Länge von 1952 Bytes gespeichert.
 
 Beim Verfahren Ed25519 ist das jedoch deutlich komplexer.
 Ed25519 benötigt die vollständigen zu signierenden Daten und nicht nur deren Hash-Werte, da es selbst zwei Hash-Werte berechnet und dafür zweimal über die ganzen Daten gehen muss.

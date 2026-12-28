@@ -20,7 +20,7 @@
 //
 // Author: Frank Schwab
 //
-// Version: 0.94.0
+// Version: 0.95.0
 //
 
 package main
@@ -40,7 +40,7 @@ import (
 var myName = filehelper.GetRealBaseName(os.Args[0])
 
 // myVersion contains the program version.
-const myVersion = `0.94.0`
+const myVersion = `0.95.0`
 
 // ******** Formal main function ********
 

@@ -1,0 +1,13 @@
+{
+   "format": 1,
+   "contextId": "fs_0.95.0",
+   "publicKey": "D73jfM3T3h9Zd4ZGjhvTB3GD3cdh7433BM4h94T33T3ZdHLh79Qs43hzbbhVQBczzC7FfTGmfZDmjzGFbQVvjZ9cbzLtSvfsfJhmtmJB9Gj7tGTQZGRJdLSCGQdCMjrHsr3FHZ7sGfLsFfghRDm37L9TBV9RZLmtFsshGTJRmZ4gFffQ4dL433dhsbMF7tCQgd7gCFf3Zsh3DBtCsBgFGmdHdtbL39vrtvL4d4vRzSg7VHVHVdbSsrdGSc3cJ",
+   "timestamp": "2026-12-28 15:46:56 +01:00",
+   "hostname": "Sein",
+   "signatureType": 2,
+   "fileSignatures": {
+      "filesigner": "D73hT3Z7394fz3gsZvVLLQVj9hm7zFrbGGMCFTgJBCVtVLBz9drF4g93QTJLVQcBcjZ4Qz4TtC3Q9jSF3tbGbh3VRzmTt3BtHBsvQbQFFZmshDhTVM4BB3B3Bdj9RfLrgfQdTLbJthrGmG9szD9RJfHGzZtQRJ4Bhjjchs94zRMMvdTtHD94fMC3dDrfTZmTM9CsRcVGhvMH7dfSVQ9MQTfM4bsjJtT",
+      "filesigner.exe": "D73hM3Z4L3fJv9R7LcL7QCDgTzfvgHD7HCMftrVDGRHssVvt4fbDBsBJfGj4TJfSZH7jF4dTcZmf9cFjhgc9cVVgtGZbDgCrsGFBZBDmTtVvdvsQ3H3VJzjtTjVQhVMB7BTZr9ddVZmCcJTFSQHHbvLjSBTRHJCbDcjbgLSvJ3MMCRcTCj79vBzT4VvzH4DBMF3CSSZQVTR7BQ9br9LgLvrgDf43"
+   },
+   "dataSignature": "D73hT3Z73FgLrVGvS9C4c4Lrdsjc7hsMsmgMMDrf9dj4vQVCFrLMmvj9vtDDhTsdgJGBg74bL7ZMRTsftrm4mH9sFj3LJVTJ4ZMrG3RGbQFJcjzg7s4BB3GLb9Ddcr9MgGDMb3dmRt7GDC3JdTVJVQcBVsMM4jTFCvZrJGR3s3F3J4rV7G49rvbV7cZgsHtmfjdBdvscscCLcH3sTGt4fBgHtJCbBMG"
+}

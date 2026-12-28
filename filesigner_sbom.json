@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:40e40aa5-6ffe-417e-a38c-0477970f0904",
+  "serialNumber": "urn:uuid:4b69e7e5-51b4-4e2e-935c-5955ba7dfbf7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-09-04T19:40:39+02:00",
+    "timestamp": "2026-12-28T15:39:54+01:00",
     "tools": [
       {
         "vendor": "CycloneDX",
@@ -46,11 +46,11 @@
       }
     ],
     "component": {
-      "bom-ref": "pkg:golang/filesigner@v0.93.1-0.20260820165433-2c9fc76e136f?type=module",
+      "bom-ref": "pkg:golang/filesigner@v0.94.1-0.20260904174204-032d61833e92?type=module",
       "type": "application",
       "name": "filesigner",
-      "version": "v0.93.1-0.20260820165433-2c9fc76e136f",
-      "purl": "pkg:golang/filesigner@v0.93.1-0.20260820165433-2c9fc76e136f?goarch=amd64\u0026goos=windows\u0026type=module",
+      "version": "v0.94.1-0.20260904174204-032d61833e92",
+      "purl": "pkg:golang/filesigner@v0.94.1-0.20260904174204-032d61833e92?goarch=amd64\u0026goos=windows\u0026type=module",
       "properties": [
         {
           "name": "cdx:gomod:build:env:CGO_ENABLED",
@@ -66,25 +66,25 @@
         },
         {
           "name": "cdx:gomod:build:env:GOVERSION",
-          "value": "go1.27.1"
+          "value": "go1.27.5"
         }
       ]
     }
   },
   "components": [
     {
-      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.0.10?type=module",
+      "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.1.0?type=module",
       "type": "library",
       "name": "github.com/spf13/pflag",
-      "version": "v1.0.10",
+      "version": "v1.1.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e04061d8a01807068e363e9bd987b51a21dfc23ab244ea05e11c183bebcfc059"
+          "content": "e96e8c6d552b9cc6fc3c486392ac2c54b63baf2bb345f14717899077b2fde1a8"
         }
       ],
-      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10?goarch=amd64\u0026goos=windows\u0026type=module",
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.1.0?goarch=amd64\u0026goos=windows\u0026type=module",
       "externalReferences": [
         {
           "url": "https://github.com/spf13/pflag",
@@ -93,73 +93,73 @@
       ]
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.55.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.62.0?type=module",
       "type": "library",
       "name": "golang.org/x/crypto",
-      "version": "v0.55.0",
+      "version": "v0.62.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f8a5878db80e68043ae9d87f625919287973f59525abad40162ac047d9ed3fc3"
+          "content": "7e77c119e0d333b00b798a28f3c55b024b2829f5ac70e6c23a252f22601bc19a"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/crypto@v0.55.0?goarch=amd64\u0026goos=windows\u0026type=module"
+      "purl": "pkg:golang/golang.org/x/crypto@v0.62.0?goarch=amd64\u0026goos=windows\u0026type=module"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/sys@v0.47.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.51.0?type=module",
       "type": "library",
       "name": "golang.org/x/sys",
-      "version": "v0.47.0",
+      "version": "v0.51.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a3b5c63af6500800c1410e18ed536ad9d456411ec998e516f0ac71e19b0d816b"
+          "content": "1a241b239488b0f2ba8a3bc76c425371c1df569bb535e50ece4d88d288e453fb"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/sys@v0.47.0?goarch=amd64\u0026goos=windows\u0026type=module"
+      "purl": "pkg:golang/golang.org/x/sys@v0.51.0?goarch=amd64\u0026goos=windows\u0026type=module"
     },
     {
-      "bom-ref": "pkg:golang/golang.org/x/text@v0.41.0?type=module",
+      "bom-ref": "pkg:golang/golang.org/x/text@v0.45.0?type=module",
       "type": "library",
       "name": "golang.org/x/text",
-      "version": "v0.41.0",
+      "version": "v0.45.0",
       "scope": "required",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bf3fec780d259d7f3b3ad86ed9fff42f6e11720ad70fdfd81534ae1a38f7ac7f"
+          "content": "72577b6d5065465e74cb73f4c64f2c247c30246ad5f70d4d976741255f521efb"
         }
       ],
-      "purl": "pkg:golang/golang.org/x/text@v0.41.0?goarch=amd64\u0026goos=windows\u0026type=module"
+      "purl": "pkg:golang/golang.org/x/text@v0.45.0?goarch=amd64\u0026goos=windows\u0026type=module"
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:golang/filesigner@v0.93.1-0.20260820165433-2c9fc76e136f?type=module",
+      "ref": "pkg:golang/filesigner@v0.94.1-0.20260904174204-032d61833e92?type=module",
       "dependsOn": [
-        "pkg:golang/github.com/spf13/pflag@v1.0.10?type=module",
-        "pkg:golang/golang.org/x/crypto@v0.55.0?type=module",
-        "pkg:golang/golang.org/x/sys@v0.47.0?type=module",
-        "pkg:golang/golang.org/x/text@v0.41.0?type=module"
+        "pkg:golang/github.com/spf13/pflag@v1.1.0?type=module",
+        "pkg:golang/golang.org/x/crypto@v0.62.0?type=module",
+        "pkg:golang/golang.org/x/sys@v0.51.0?type=module",
+        "pkg:golang/golang.org/x/text@v0.45.0?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/spf13/pflag@v1.0.10?type=module"
+      "ref": "pkg:golang/github.com/spf13/pflag@v1.1.0?type=module"
     },
     {
-      "ref": "pkg:golang/golang.org/x/crypto@v0.55.0?type=module",
+      "ref": "pkg:golang/golang.org/x/crypto@v0.62.0?type=module",
       "dependsOn": [
-        "pkg:golang/golang.org/x/sys@v0.47.0?type=module",
-        "pkg:golang/golang.org/x/text@v0.41.0?type=module"
+        "pkg:golang/golang.org/x/sys@v0.51.0?type=module",
+        "pkg:golang/golang.org/x/text@v0.45.0?type=module"
       ]
     },
     {
-      "ref": "pkg:golang/golang.org/x/sys@v0.47.0?type=module"
+      "ref": "pkg:golang/golang.org/x/sys@v0.51.0?type=module"
     },
     {
-      "ref": "pkg:golang/golang.org/x/text@v0.41.0?type=module"
+      "ref": "pkg:golang/golang.org/x/text@v0.45.0?type=module"
     }
   ]
 }

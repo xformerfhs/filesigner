@@ -20,13 +20,14 @@
 //
 // Author: Frank Schwab
 //
-// Version: 2.1.0
+// Version: 2.2.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
-//    2024-02-07: V2.0.0: Make an object.
-//    2024-04-05: V2.0.1: Make Stdout the output destination for usage messages.
+//    2024-02-07: V2.0.0: Made into an object.
+//    2024-04-05: V2.0.1: Made Stdout the output destination for usage messages.
 //    2026-09-02: V2.1.0: "--recursive" is the same as "--recurse".
+//    2026-12-28: V2.2.0: Added ML-DSA and made ECDSA-P521 the default.
 //
 
 package cmdline
@@ -52,7 +53,7 @@ import (
 const readFromStdInArg = `-`
 
 // defaultSignatureAlgorithm is the name of the default signature algorithm.
-const defaultSignatureAlgorithm = `ed25519`
+const defaultSignatureAlgorithm = `ecdsap521`
 
 // Constants for error messages re. include and exclude lists.
 
@@ -97,7 +98,7 @@ func NewSignCommandLine() *SignCommandLine {
 
 	result := &SignCommandLine{fs: signCmd}
 
-	signCmd.StringVarP(&result.signatureTypeText, `algorithm`, `a`, defaultSignatureAlgorithm, `Signature algorithm (either 'ed25519' or 'ecdsap521')`)
+	signCmd.StringVarP(&result.signatureTypeText, `algorithm`, `a`, defaultSignatureAlgorithm, `Signature algorithm ('ecdsap521', 'ed25519' or 'mldsa65')`)
 
 	signCmd.StringVarP(&result.prefix, `name`, `m`, defaultSignaturesFileNamePrefix, `Prefix of the signatures file name`)
 
@@ -230,6 +231,9 @@ func convertSignatureType(signatureTypeText string) (signaturehandler.SignatureT
 
 	case `ecdsap521`:
 		return signaturehandler.SignatureTypeEcDsaP521, nil
+
+	case `mldsa65`:
+		return signaturehandler.SignatureTypeMlDsa65, nil
 
 	default:
 		return signaturehandler.SignatureTypeInvalid, fmt.Errorf(`Invalid signature type: '%s'`, signatureTypeText)

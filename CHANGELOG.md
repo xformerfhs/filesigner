@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 and [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
+## [0.95.0] - 2026-12-28
+
+### Added
+- Signature algorithm ML-DSA-65 (FIPS 204, signature type `3`, option `-a mldsa65`).
+
+### Changed
+- ML-DSA is the new default signature algorithm.
+
 ## [0.94.0] - 2026-09-01
 
 ### Changed

@@ -1,7 +1,7 @@
 The files were signed with the following signature information:
 
-Context id         : fs_0.94.0
-Public key id      : 1MGJ-F9DS-SR4K-TMKH-QW2D-673M-DB
-Signature timestamp: 2026-09-04 19:41:05 +02:00
+Context id         : fs_0.95.0
+Public key id      : 4566-K107-VKTR-T7NH-KWL8-Z0Z8-4H
+Signature timestamp: 2026-12-28 15:46:17 +01:00
 Signature host name: Sein
-Verification id    : 5HYP-BLKT-KJL8-7KVL-WESD-X3T8-6R
+Verification id    : 9BSJ-GYR1-Q5FH-SVJY-WBND-4CHS-8B

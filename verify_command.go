@@ -20,7 +20,7 @@
 //
 // Author: Frank Schwab
 //
-// Version: 1.4.0
+// Version: 1.5.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
@@ -29,6 +29,7 @@
 //    2025-03-01: V1.2.1: Correct message levels of verification success messages.
 //    2025-03-01: V1.3.0: Add message base.
 //    2025-03-01: V1.4.0: Correct handling of os.Stat errors.
+//    2026-12-28: V1.5.0: Add ML-DSA.
 //
 
 package main
@@ -164,10 +165,18 @@ func verifyFiles(contextBytes []byte,
 func getHashVerifier(signatureData *signaturehandler.SignatureData, publicKeyBytes []byte) (hashsignature.HashVerifier, error) {
 	var err error
 	var hashVerifier hashsignature.HashVerifier
-	if signatureData.SignatureType == signaturehandler.SignatureTypeEd25519 {
+	switch signatureData.SignatureType {
+	case signaturehandler.SignatureTypeEd25519:
 		hashVerifier, err = hashsignature.NewEd25519HashVerifier(publicKeyBytes)
-	} else {
+
+	case signaturehandler.SignatureTypeEcDsaP521:
 		hashVerifier, err = hashsignature.NewEcDsaP521HashVerifier(publicKeyBytes)
+
+	case signaturehandler.SignatureTypeMlDsa65:
+		hashVerifier, err = hashsignature.NewMlDsaHashVerifier(publicKeyBytes)
+
+	default:
+		err = fmt.Errorf(`Invalid signature type: %d`, signatureData.SignatureType)
 	}
 	if err != nil {
 		return nil, fmt.Errorf(`Could not create hash verifier: %w`, err)

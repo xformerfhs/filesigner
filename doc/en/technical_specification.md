@@ -52,22 +52,17 @@ The security of this procedure rests on two pillars:
 The SHA-3-512 method is used to calculate the hash value, i.e. [SHA-3](https://en.wikipedia.org/wiki/SHA-3) with a hash length of 512 bits (64 bytes).
 This method was standardized by [NIST](https://www.nist.gov/) and is currently the most secure hash method with a very long and therefore still secure hash value length in the long term.
 
-The signature methods used are [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) and [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) with the curve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf).
+The signature methods used are [ML-DSA-65](https://csrc.nist.gov/pubs/fips/204/final), [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) and [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) with the curve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf).
+ML-DSA-65 is the default.
 
-Both methods use elliptic curves as an asymmetric encryption method.
-Elliptic curves are currently and in the foreseeable future secure against attacks by classical computers.
-Theoretically, they can be attacked by quantum computers.
-However, elliptic curves are more difficult to attack by quantum computers than RSA, as the attack has a higher complexity.
-If a concrete threat to elliptic curves becomes known, the system can be changed at any time so that a quantum computer-safe signature system such as [CRYSTALS-Dilithium](https://pq-crystals.org/dilithium/), [FALCON](https://falcon-sign.info/) or [SPHINCS+](https://sphincs.org/) is used.
-At present, however, there are hardly any libraries available for the use of these systems.
+ML-DSA (Module-Lattice-Based Digital Signature Algorithm) is the signature method standardized by NIST in [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), based on [CRYSTALS-Dilithium](https://pq-crystals.org/dilithium/).
+It is considered secure against attacks by both classical and quantum computers.
+The parameter set ML-DSA-65 is used, which has security category 3 and offers a good balance between security and size.
 
-At the same time, elliptic curves are more efficient in terms of resource consumption due to their significantly shorter key lengths compared to RSA.
-In summary, there are currently no known effective attacks on elliptic curves.
-
-The Ed25519 method is based on the elliptic curve [Curve25519](https://www.rfc-editor.org/rfc/rfc8032#page-9), which is one of the most secure known elliptic curve and can be computed efficiently.
-
-The ECDSA method with the P-521 curve, on the other hand, uses the P-521 curve standardized by NIST with the ECDSA standard also created by NIST.
-The method is significantly less efficient than Ed25519, but is available in many programming languages.
+Ed25519 and ECDSA-P521 use elliptic curves as an asymmetric encryption method.
+Elliptic curves with a key length of 256 are, as things stand, not as secure as previously thought and should no longer be used. Ed25519 should therefore no longer be used. ECDSA with the P521 curve is still considered secure.
+Theoretically, elliptic curve schemes are vulnerable to attacks by quantum computers.
+At present, there are no quantum computers with the necessary processing power, and it is unclear when — or even if — they will exist.
 
 ## Calculations
 
@@ -174,7 +169,7 @@ The values are fed in in the following order:
 4. Byte values of the public key
 5. timestamp text
 6. Computer name
-7. Signature type as a binary value, i.e. `01` for `Ed25519` and `02` for ECDSAP521
+7. Signature type as a binary value, i.e. `01` for `Ed25519`, `02` for ECDSAP521 and `03` for ML-DSA
 8. The file names are sorted alphabetically and then fed in as follows:
     1. UTF-8 encoded name of the file
     2. Byte values of the file signature
@@ -274,7 +269,11 @@ The SHA-3-512 hash value is then generated, which is used to sign the signature 
 
 The hash values are required to generate the signature.
 
-In the ECDSAP521 procedure, they are used directly as described in the [Hash values of files](#hash-values-of-files) section.
+In the ECDSAP521 procedure, they are used directly as described in the [Hash values of files](#hash-values-of-the-files) section.
+
+In the ML-DSA procedure, they are also used directly as the message to be signed.
+ML-DSA-65 is used in its "pure" variant (not the pre-hash variant HashML-DSA) with the context string `filesigner` (UTF-8, `66 69 6c 65 73 69 67 6e 65 72`) and hedged (randomized) signing.
+The public key is stored in the raw encoding of FIPS 204 with a length of 1952 bytes.
 
 With the Ed25519 procedure, however, this is much more complex.
 Ed25519 requires the complete data to be signed and not just its hash values, as it calculates two hash values itself and has to go over the entire data twice to do so.

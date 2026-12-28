@@ -20,14 +20,15 @@
 //
 // Author: Frank Schwab
 //
-// Version: 3.1.0
+// Version: 3.2.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
 //    2024-02-17: V1.1.0: Use contextBytes.
-//    2024-02-25: V2.0.0: Rename "Ed25519" to "Ed25519Ph".
+//    2024-02-25: V2.0.0: Renamed "Ed25519" to "Ed25519Ph".
 //    2025-05-22: V3.0.0: Return signature of all data in Sign call.
 //    2026-08-20: V3.1.0: Use "crypto/sha3".
+//    2026-12-28: V3.2.0: Added ML-DSA.
 //
 
 package signaturehandler
@@ -78,6 +79,7 @@ const (
 	SignatureTypeInvalid SignatureType = iota
 	SignatureTypeEd25519
 	SignatureTypeEcDsaP521
+	SignatureTypeMlDsa65
 	SignatureTypeMax = iota - 1
 )
 

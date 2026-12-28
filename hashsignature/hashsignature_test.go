@@ -20,12 +20,13 @@
 //
 // Author: Frank Schwab
 //
-// Version: 1.1.0
+// Version: 1.2.0
 //
 // Change history:
 //    2024-04-06: V1.0.0: Created.
 //    2026-08-20: V1.1.0: Removed test for invalid EC-P521 key as it is no longer possible
 //                        to generate one.
+//    2026-12-28: V1.2.0: Add ML-DSA.
 //
 
 package hashsignature
@@ -68,13 +69,16 @@ func ensureEnvironment(t *testing.T) {
 }
 
 func setupEnvironment(t *testing.T) {
-	testEnvironments = make([]testEnvironment, 2)
+	testEnvironments = make([]testEnvironment, 3)
 
 	// 1. EcDsaP521 environment.
 	testEnvironments[0] = makeEcDsaP521Environment(t)
 
 	// 2. Ed25519 environment
 	testEnvironments[1] = makeEd25519Environment(t)
+
+	// 3. ML-DSA environment
+	testEnvironments[2] = makeMlDsaEnvironment(t)
 }
 
 func makeEcDsaP521Environment(t *testing.T) testEnvironment {
@@ -165,6 +169,49 @@ func makeEd25519Environment(t *testing.T) testEnvironment {
 	}
 }
 
+func makeMlDsaEnvironment(t *testing.T) testEnvironment {
+	algorithmName := `MlDsa`
+
+	signer, err := NewMlDsaHashSigner()
+	if err != nil {
+		fatalActionExitf(t, `creat`, algorithmName, `data signer`)
+	}
+
+	// Check if signer is not nil.
+	if signer == nil {
+		fatalNilExitf(t, algorithmName, `signer`)
+	}
+
+	var publicKey []byte
+	publicKey, err = signer.PublicKey()
+
+	// Check if getting public key had an error.
+	if err != nil {
+		fatalActionExitf(t, `gett`, algorithmName, `public key`)
+	}
+
+	var verifier HashVerifier
+	verifier, err = NewMlDsaHashVerifier(publicKey)
+
+	// Check if verifier creation had no error.
+	if err != nil {
+		fatalActionExitf(t, `creat`, algorithmName, `data verifier`)
+	}
+
+	// Check if verifier is not nil.
+	if verifier == nil {
+		fatalNilExitf(t, algorithmName, `verifier`)
+	}
+
+	return testEnvironment{
+		algorithmName: algorithmName,
+		signer:        signer,
+		verifier:      verifier,
+		publicKey:     publicKey,
+		publicKeyLen:  mlDsaPublicKeyLength,
+	}
+}
+
 func fatalActionExitf(t *testing.T, actionName string, algorithmName string, objectName string) {
 	t.Fatalf(`Error %sing %s %s`, actionName, algorithmName, objectName)
 }
@@ -193,6 +240,12 @@ func TestShortPublicKeyWithVerify(t *testing.T) {
 
 	_, err = NewEd25519HashVerifier(wrongPublicKey)
 	algorithmName = `Ed25519`
+	if err == nil || !strings.Contains(err.Error(), `key length`) {
+		t.Fatalf(`%s verifier has no error with wrong public key`, algorithmName)
+	}
+
+	_, err = NewMlDsaHashVerifier(wrongPublicKey)
+	algorithmName = `MlDsa`
 	if err == nil || !strings.Contains(err.Error(), `key length`) {
 		t.Fatalf(`%s verifier has no error with wrong public key`, algorithmName)
 	}

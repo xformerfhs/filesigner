@@ -82,7 +82,7 @@ The parts have the following meaning:
 | Part           | Meaning                                                                                                                                                         |
 |----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `contextId`    | An arbitrary text used to make the signature depend on a topic, also called a "domain separator".                                                               |
-| `algorithm`    | Specification of the signature method. Either [`ed25519`](https://en.wikipedia.org/wiki/EdDSA) or `ecdsap521`. If the type is not specified, `ed25519` is used. |
+| `algorithm`    | Specification of the signature method. Either [`mldsa65`](https://csrc.nist.gov/pubs/fips/204/final), [`ed25519`](https://en.wikipedia.org/wiki/EdDSA) or `ecdsap521`. If the type is not specified, `ecdsap521` is used. |
 | `exclude-dir`  | Specification of directories to exclude.                                                                                                                        |
 | `exclude-file` | Specification of files to exclude.                                                                                                                              |
 | `follow`       | Follow symlinks.                                                                                                                                                |

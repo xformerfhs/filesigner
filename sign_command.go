@@ -20,7 +20,7 @@
 //
 // Author: Frank Schwab
 //
-// Version: 2.0.0
+// Version: 2.1.0
 //
 // Change history:
 //    2024-02-01: V1.0.0: Created.
@@ -28,6 +28,7 @@
 //    2024-03-04: V1.2.0: Use public key bytes, not id.
 //    2025-03-01: V1.3.0: Add message base.
 //    2025-05-25: V2.0.0: Add "beQuiet" parameter.
+//    2026-12-28: V2.1.0: Add ML-DSA.
 //
 
 package main
@@ -86,10 +87,18 @@ func doSigning(
 	}
 
 	var hashSigner hashsignature.HashSigner
-	if signatureType == signaturehandler.SignatureTypeEd25519 {
+	switch signatureType {
+	case signaturehandler.SignatureTypeEd25519:
 		hashSigner, err = hashsignature.NewEd25519HashSigner()
-	} else {
+
+	case signaturehandler.SignatureTypeEcDsaP521:
 		hashSigner, err = hashsignature.NewEcDsaP521HashSigner()
+
+	case signaturehandler.SignatureTypeMlDsa65:
+		hashSigner, err = hashsignature.NewMlDsaHashSigner()
+
+	default:
+		err = fmt.Errorf(`Invalid signature type: %d`, signatureType)
 	}
 	if err != nil {
 		logger.PrintErrorf(signCmdMsgBase+1, `Could not create hash-signer: %v`, err)

@@ -81,7 +81,7 @@ Die Kontext-Id dient dazu, dem Nutzer eine Information mitzugeben, um was es sic
 Bei Software könnte es sich zum Beispiel um die Versionsnummer handeln.
 Es handelt sich also um so etwas, wie ein Thema.
 
-Für die Signaturen selbst wird entweder das Verfahren [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) oder das Verfahren ECDSAP521 benutzt, also [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) mit der Kurve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf). 
+Für die Signaturen selbst wird entweder das quantencomputersichere Verfahren [ML-DSA-65](https://csrc.nist.gov/pubs/fips/204/final), das Verfahren [Ed25519](https://en.wikipedia.org/wiki/EdDSA#Ed25519) oder das Verfahren ECDSA-P521 (Standard) benutzt, also [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm) mit der Kurve [P-521](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf). 
 
 Die Signaturen werden in einem speziellen [Base32-Verfahren](https://en.wikipedia.org/wiki/Base32) kodiert.
 Die Kodierung enthält keine Vokale, so dass nicht zufälligerweise echte Worte entstehen können.
@@ -119,7 +119,7 @@ Die einzelnen Teile haben die folgenden Bedeutungen:
 | Teil           | Bedeutung                                                                                                                                                                  |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `contextId`    | Ein beliebiger Text, der benutzt wird, um die Signatur von einem Thema abhängig zu machen.                                                                                 |
-| `algorithm`    | Die Spezifikation der Signaturmethode. Entweder [`ed25519`](https://en.wikipedia.org/wiki/EdDSA) oder `ecdsap521`. Wird der Typ nicht angegeben, wird `ed25519` verwendet. |
+| `algorithm`    | Die Spezifikation der Signaturmethode. Entweder [`mldsa65`](https://csrc.nist.gov/pubs/fips/204/final), [`ed25519`](https://en.wikipedia.org/wiki/EdDSA) oder `ecdsap521`. Wird der Typ nicht angegeben, wird `mldsa65` verwendet. |
 | `exclude-dir`  | Spezifikation der Verzeichnisse, die nicht signiert werden sollen.                                                                                                         |
 | `exclude-file` | Spezifikation der Dateien, die nicht signiert werden sollen.                                                                                                               |
 | `follow`       | Symlinks soll gefolgt werden.                                                                                                                                              |
